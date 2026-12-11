@@ -12,3 +12,10 @@ if(nodes.length && 'IntersectionObserver' in window){
   },{rootMargin:'-32% 0px -36% 0px'});
   nodes.forEach(node=>observer.observe(node));
 }
+const mobileMenu=document.querySelector('.mobile-menu-panel');
+if(mobileMenu && typeof mobileMenu.hidePopover==='function'){
+  const compact=matchMedia('(max-width: 1130px)');
+  compact.addEventListener('change',()=>{
+    if(!compact.matches) mobileMenu.hidePopover();
+  });
+}
